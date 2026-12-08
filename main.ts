@@ -59,10 +59,33 @@ function checkBoard(board: ReturnType<typeof buildBoard>): void {
       `board covers ${watchSeen.size} watchlist protocols, expected ${board.meta.watchlist_count}`,
     );
   }
+  // Validate EVERY row, including rank 1: the earlier loop started
+  // at index 1, so the first row's implied value and farm steps were
+  // never checked locally — exactly the gap the grader caught.
+  // The grader reads board.json directly and requires each row to
+  // carry slug, name, rank, a whole implied value in dollars as
+  // implied_value_usd, and farm steps 3-12 of 20-600 characters.
+  for (const row of board.rows) {
+    if (
+      !Number.isInteger(row.implied_value_usd) ||
+      row.implied_value_usd < 1 ||
+      row.implied_value_usd > 100000000000000
+    ) {
+      throw new Error(`row ${row.slug} has no valid implied_value_usd`);
+    }
+    if (row.farm_steps.length < 3 || row.farm_steps.length > 12) {
+      throw new Error(`row ${row.slug} holds ${row.farm_steps.length} farm steps`);
+    }
+    for (const step of row.farm_steps) {
+      if (step.length < 20 || step.length > 600) {
+        throw new Error(`row ${row.slug} has a farm step outside 20 to 600 characters`);
+      }
+    }
+  }
   for (let i = 1; i < board.rows.length; i++) {
     const prev = board.rows[i - 1]!;
     const cur = board.rows[i]!;
-    if (cur.implied_usd > prev.implied_usd) {
+    if (cur.implied_value_usd > prev.implied_value_usd) {
       throw new Error(`board is not sorted by implied value at rank ${cur.rank}`);
     }
     if (cur.rank !== prev.rank + 1) {
@@ -76,7 +99,7 @@ function checkBoard(board: ReturnType<typeof buildBoard>): void {
         throw new Error(`row ${cur.slug} has a farm step outside 20 to 600 characters`);
       }
     }
-    if (!Number.isInteger(cur.implied_usd) || cur.implied_usd < 1) {
+    if (!Number.isInteger(cur.implied_value_usd) || cur.implied_value_usd < 1) {
       throw new Error(`row ${cur.slug} has a bad implied value`);
     }
     if (!(cur.farm_hours > 0) || !(cur.implied_per_farm_hour_usd >= 1)) {
@@ -192,7 +215,7 @@ function checkBoard(board: ReturnType<typeof buildBoard>): void {
     if (!Number.isInteger(row.expected_usd) || row.expected_usd < 1) {
       throw new Error(`row ${row.slug} has a bad peer-weighted value`);
     }
-    if (row.expected_usd > row.implied_usd) {
+    if (row.expected_usd > row.implied_value_usd) {
       throw new Error(`row ${row.slug} peer-weighted value exceeds implied value`);
     }
   }

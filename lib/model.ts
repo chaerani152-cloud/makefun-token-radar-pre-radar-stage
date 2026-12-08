@@ -37,7 +37,7 @@ export interface BoardRow {
   change_7d: number | null;
   listed_at: string | null;
   age_days: number;
-  implied_usd: number;
+  implied_value_usd: number;
   score: number;
   growth_factor: number;
   maturity_factor: number;
@@ -950,7 +950,7 @@ export function buildBoard(snapshot: Snapshot): Board {
       change_7d: p.change_7d,
       listed_at: p.listed_at,
       age_days: age,
-      implied_usd: implied,
+      implied_value_usd: implied,
       score: round2((implied / maxImplied) * 100),
       growth_factor: f.growth_factor,
       maturity_factor: f.maturity_factor,

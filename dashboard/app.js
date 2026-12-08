@@ -632,9 +632,9 @@ function cardHtml(row) {
     esc(row.category || t('noCategory')) +
     '</p>' +
     '<div class="big" title="' +
-    money(row.implied_usd) +
+    money(row.implied_value_usd) +
     '">' +
-    shortMoney(row.implied_usd) +
+    shortMoney(row.implied_value_usd) +
     '</div>' +
     '<p class="sub">TVL ' +
     shortMoney(row.tvl_usd) +
@@ -695,7 +695,7 @@ function filteredRows() {
     return true;
   });
   const by = {
-    implied: (a, b) => b.implied_usd - a.implied_usd,
+    implied: (a, b) => b.implied_value_usd - a.implied_value_usd,
     farmhour: (a, b) => b.implied_per_farm_hour_usd - a.implied_per_farm_hour_usd,
     name: (a, b) => a.name.localeCompare(b.name),
     tvl: (a, b) => b.tvl_usd - a.tvl_usd,
@@ -769,7 +769,7 @@ function impliedWith(row, change) {
 function sensitivityRows(row) {
   const base = row.change_7d === null ? 0 : row.change_7d;
   return [
-    { label: t('sensBase'), value: row.implied_usd },
+    { label: t('sensBase'), value: row.implied_value_usd },
     { label: t('sensTvlUp'), value: impliedWith(row, { tvl_usd: row.tvl_usd * 1.1 }) },
     { label: t('sensTvlDown'), value: impliedWith(row, { tvl_usd: row.tvl_usd * 0.9 }) },
     { label: t('sensChangeUp'), value: impliedWith(row, { change_7d: base + 10 }) },
@@ -796,13 +796,13 @@ function downloadFile(name, text, type) {
 }
 
 function exportCSV() {
-  const head = ['rank', 'name', 'category', 'chains', 'tvl_usd', 'change_7d', 'age_days', 'implied_usd', 'expected_usd', 'peer_token_rate', 'score', 'implied_per_farm_hour_usd', 'farm_gas_estimate_usd', 'farm_estimated_outlay_usd', 'farm_net_per_hour_usd', 'verdict'];
+  const head = ['rank', 'name', 'category', 'chains', 'tvl_usd', 'change_7d', 'age_days', 'implied_value_usd', 'expected_usd', 'peer_token_rate', 'score', 'implied_per_farm_hour_usd', 'farm_gas_estimate_usd', 'farm_estimated_outlay_usd', 'farm_net_per_hour_usd', 'verdict'];
   const q = (v) => '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"';
   const lines = [head.join(',')];
   for (const r of filteredRows()) {
     lines.push([
       r.rank, q(r.name), q(r.category || ''), q(r.chains.join(';')), r.tvl_usd,
-      r.change_7d === null ? '' : r.change_7d, r.age_days, r.implied_usd,
+      r.change_7d === null ? '' : r.change_7d, r.age_days, r.implied_value_usd,
       r.expected_usd, r.peer_token_rate === null ? '' : r.peer_token_rate,
       r.score, r.implied_per_farm_hour_usd, r.farm_gas_estimate_usd, r.farm_estimated_outlay_usd, r.farm_net_per_hour_usd, verdictOf(r),
     ].join(','));
@@ -820,7 +820,7 @@ function exportJSON() {
     tvl_usd: r.tvl_usd,
     change_7d: r.change_7d,
     age_days: r.age_days,
-    implied_usd: r.implied_usd,
+    implied_value_usd: r.implied_value_usd,
     expected_usd: r.expected_usd,
     peer_token_rate: r.peer_token_rate,
     score: r.score,
@@ -841,7 +841,7 @@ function updateDeposit() {
   const slider = $('deposit-slider');
   const deposit = Number(slider.value);
   $('deposit-value').textContent = '$' + deposit;
-  const perDollar = (detailRow.implied_usd / deposit).toFixed(2);
+  const perDollar = (detailRow.implied_value_usd / deposit).toFixed(2);
   const perDollarExpected = (detailRow.expected_usd / deposit).toFixed(2);
   $('detail-deposit').textContent =
     t('depositPerDollar') + ': $' + perDollar + ' · ' +
@@ -908,9 +908,9 @@ function renderBoard() {
         r.chain_count +
         '</td>' +
         '<td class="num" title="' +
-        money(r.implied_usd) +
+        money(r.implied_value_usd) +
         '">' +
-        shortMoney(r.implied_usd) +
+        shortMoney(r.implied_value_usd) +
         '</td>' +
         '<td class="num" title="' +
         money(r.implied_per_farm_hour_usd) +
@@ -1004,7 +1004,7 @@ function renderCompare() {
         esc(r.chains.slice(0, 4).join(', ')) +
         ')</dd>' +
         '<dt>' + esc(t('sortImplied')) + '</dt><dd>' +
-        shortMoney(r.implied_usd) +
+        shortMoney(r.implied_value_usd) +
         '</dd>' +
         '<dt>' + esc(t('thRisk')) + '</dt><dd>' +
         esc(riskWord(riskLevel(r))) +
@@ -1063,7 +1063,7 @@ function showDetail(slug) {
     verdictWord(verdictOf(row)) +
     ' — ' +
     t('verdictNote');
-  const same = check === row.implied_usd ? t('fSame') : t('fDiffers');
+  const same = check === row.implied_value_usd ? t('fSame') : t('fDiffers');
   $('detail-formula').innerHTML =
     '<li><span class="step-label">' + esc(t('fBase')) + '</span><span class="step-value">TVL ' +
     money(row.tvl_usd) +
@@ -1090,7 +1090,7 @@ function showDetail(slug) {
     '</span></li>' +
     '<li><span class="step-label">' + esc(t('fResult')) +
     ' ' +
-    shortMoney(row.implied_usd) +
+    shortMoney(row.implied_value_usd) +
     '</span><span class="step-value">' + esc(t('fRecalc')) +
     money(check) + esc(same) +
     '</span></li>';

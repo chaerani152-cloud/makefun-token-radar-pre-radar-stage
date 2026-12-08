@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre Radar Stage — Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+    <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    <button type="button" class="lang-btn" data-lang="ar" aria-pressed="false">العربية</button>
+    <button type="button" class="lang-btn" id="theme-toggle" aria-pressed="false" data-i18n="themeDark">Dark</button>
+  </div>
+  <p class="eyebrow" data-i18n="eyebrow">Token launch radar &middot; Frozen data, 14 Nov 2026</p>
+  <h1>Pre Radar Stage</h1>
+  <p class="tagline" data-i18n="tagline">Which protocols have no token yet, and roughly how much would they be worth if they launched one?</p>
+  <ol class="steps">
+    <li><strong data-i18n="step1b">1. See</strong> <span data-i18n="step1">the top 10 below</span></li>
+    <li><strong data-i18n="step2b">2. Search &amp; filter</strong> <span data-i18n="step2">for what you want</span></li>
+    <li><strong data-i18n="step3b">3. Click</strong> <span data-i18n="step3">a protocol for its detail</span></li>
+  </ol>
+  <dl class="facts" id="facts">
+    <div><dt data-i18n="factSnapshot">Snapshot</dt><dd id="fact-asof">—</dd></div>
+    <div><dt data-i18n="factSource">Source</dt><dd>DefiLlama public API</dd></div>
+    <div><dt data-i18n="factFloor">Floor</dt><dd>TVL $50,000,000</dd></div>
+    <div><dt data-i18n="factWatchlist">Watchlist</dt><dd id="fact-watch">—</dd></div>
+    <div><dt data-i18n="factRows">Board rows</dt><dd id="fact-rows">—</dd></div>
+  </dl>
+  <p class="warning" data-i18n="warning">The implied value is a model result, not a price and not a promise that a token will exist. There is no promised return, airdrop date, or launch date on this page.</p>
+  <section class="evidence" aria-labelledby="evidence-title">
+    <h2 id="evidence-title" data-i18n="evidenceTitle">Evidence at a glance</h2>
+    <dl class="evidence-grid">
+      <div><dt data-i18n="evidenceHeldout">Held-out</dt><dd id="ev-heldout">—</dd></div>
+      <div><dt data-i18n="evidenceIntegrity">Accounted for</dt><dd id="ev-integrity">—</dd></div>
+      <div><dt data-i18n="evidencePeer">Peer token rate</dt><dd id="ev-peer">—</dd></div>
+      <div><dt data-i18n="evidenceTokenOdds">Token-odds (proxy)</dt><dd id="ev-tokenodds">—</dd></div>
+      <div><dt data-i18n="evidenceFarm">Value per work hour</dt><dd id="ev-farm">—</dd></div>
+    </dl>
+  </section>
+  <details class="checks-box">
+    <summary data-i18n="checksSummary">Evidence &amp; trust — click to view</summary>
+    <section class="checks" aria-labelledby="heldout-title">
+      <h2 id="heldout-title" data-i18n="heldoutTitle">Held-out test</h2>
+      <p id="heldout-method"></p>
+      <ul id="heldout-results"></ul>
+      <p class="note" id="heldout-note"></p>
+    </section>
+    <section class="checks" aria-labelledby="heldout2-title">
+      <h2 id="heldout2-title" data-i18n="heldout2Title">Second held-out test (by age)</h2>
+      <p id="heldout2-method"></p>
+      <ul id="heldout2-results"></ul>
+    </section>
+    <section class="checks" aria-labelledby="factor-title">
+      <h2 id="factor-title" data-i18n="factorTitle">Each factor tested on its own</h2>
+      <ul id="factor-results"></ul>
+    </section>
+    <section class="checks" aria-labelledby="integrity-title">
+      <h2 id="integrity-title" data-i18n="integrityTitle">All 758 protocols accounted for</h2>
+      <p id="integrity-total"></p>
+      <ul id="integrity-list"></ul>
+      <p class="note" id="integrity-note"></p>
+    </section>
+  </details>
+</header>
+<main>
+  <section class="stage" aria-labelledby="stage-title">
+    <h2 id="stage-title" data-i18n="stageTitle">Top 10</h2>
+    <p class="hint" data-i18n="stageHint">Click a card to see the detail, how it is calculated, and its work plan.</p>
+    <div class="cards" id="top-cards"></div>
+  </section>
+  <section class="workbench" aria-labelledby="board-title">
+    <h2 id="board-title" data-i18n="boardTitle">Full List</h2>
+    <p class="hint" data-i18n="boardHint">Search, filter, then sort. Everything you need is in one place.</p>
+    <div class="controls">
+      <label class="search-label"><span data-i18n="searchLabel">Search</span>
+        <input id="q" type="search" data-i18n-ph="searchPlaceholder" placeholder="Search name, category, or chain…">
+      </label>
+      <label><span data-i18n="chainLabel">Chain</span> <select id="f-chain"><option value="" data-i18n="allChains">All chains</option></select></label>
+      <label><span data-i18n="catLabel">Category</span> <select id="f-cat"><option value="" data-i18n="allCats">All categories</option></select></label>
+      <label><span data-i18n="growthLabel">Growth</span> <select id="f-growth">
+        <option value="" data-i18n="growthAll">All</option>
+        <option value="pos" data-i18n="growthUp">Up only</option>
+        <option value="neg" data-i18n="growthDown">Down only</option>
+      </select></label>
+    </div>
+    <div class="controls controls-second">
+      <label><span data-i18n="tvlLabel">Minimum TVL</span> <select id="f-tvl">
+        <option value="0" data-i18n="any">Any</option>
+        <option value="10000000">$10m+</option>
+        <option value="50000000">$50m+</option>
+        <option value="100000000">$100m+</option>
+        <option value="500000000">$500m+</option>
+      </select></label>
+      <label><span data-i18n="ageLabel">Minimum age</span> <select id="f-age">
+        <option value="0" data-i18n="any">Any</option>
+        <option value="90" data-i18n="age90">90 days+</option>
+        <option value="365" data-i18n="age365">1 year+</option>
+        <option value="730" data-i18n="age730">2 years+</option>
+      </select></label>
+      <button id="f-reset" type="button" data-i18n="clearFilters">Clear filters</button>
+      <button id="export-csv" type="button" data-i18n="exportCsv">Export CSV</button>
+      <button id="export-json" type="button" data-i18n="exportJson">Export JSON</button>
+    </div>
+    <div class="sort-row" id="sort-buttons" role="group" aria-label="Sort by">
+      <span class="sort-label" data-i18n="sortLabel">Sort:</span>
+      <button type="button" data-sort="implied" class="sort-btn active" aria-pressed="true" data-i18n="sortImplied">Implied value</button>
+      <button type="button" data-sort="farmhour" class="sort-btn" aria-pressed="false" data-i18n="sortFarmHour">Value per work hour</button>
+      <button type="button" data-sort="tvl" class="sort-btn" aria-pressed="false" data-i18n="sortTvl">TVL</button>
+      <button type="button" data-sort="change" class="sort-btn" aria-pressed="false" data-i18n="sortChange">7-day change</button>
+      <button type="button" data-sort="age" class="sort-btn" aria-pressed="false" data-i18n="sortAge">Age</button>
+      <button type="button" data-sort="name" class="sort-btn" aria-pressed="false" data-i18n="sortName">Name</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="compare-bar" id="compare-bar" hidden>
+      <span id="compare-label"></span>
+      <button id="compare-show" type="button" data-i18n="compareBtn">Compare</button>
+      <button id="compare-clear" type="button" data-i18n="compareClear">Clear</button>
+    </div>
+    <div class="compare" id="compare" hidden></div>
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th></th>
+            <th>#</th>
+            <th data-i18n="thProtocol">Protocol</th>
+            <th data-i18n="thCategory">Category</th>
+            <th class="num">TVL</th>
+            <th class="num" data-i18n="th7d">7 days</th>
+            <th class="num" data-i18n="thAge">Age</th>
+            <th class="num" data-i18n="thChains">Chains</th>
+            <th class="num" data-i18n="thImplied">Implied value</th>
+            <th class="num" data-i18n="thPerHour">$/work hour</th>
+            <th class="num" data-i18n="thScore">Score</th>
+            <th data-i18n="thRisk">Risk</th>
+            <th data-i18n="thVerdict">Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <div class="cards" id="board-cards"></div>
+  </section>
+  <section class="validation" aria-labelledby="validation-title">
+    <h2 id="validation-title" data-i18n="validationTitle">Validation — the numbers behind the ranking</h2>
+    <p class="hint" data-i18n="validationNote">Two held-out splits and one factor at a time, shown as tables. No chart is drawn, because no number here is invented.</p>
+    <h3 data-i18n="heldoutTitle">Held-out test</h3>
+    <table class="mini-table" id="val-split1"><thead><tr><th data-i18n="valSplit">Split</th><th data-i18n="valProtocols">Protocols</th><th data-i18n="valWatchlist">Watchlist</th><th data-i18n="valTop40">In top 40</th><th data-i18n="valCorr">Correlation</th></tr></thead><tbody></tbody></table>
+    <h3 data-i18n="heldout2Title">Second held-out test (by age)</h3>
+    <table class="mini-table" id="val-split2"><thead><tr><th data-i18n="valSplit">Split</th><th data-i18n="valProtocols">Protocols</th><th data-i18n="valWatchlist">Watchlist</th><th data-i18n="valTop40">In top 40</th><th data-i18n="valCorr">Correlation</th></tr></thead><tbody></tbody></table>
+    <h3 data-i18n="factorTitle">Each factor tested on its own</h3>
+    <table class="mini-table" id="val-factors"><thead><tr><th data-i18n="valFactor">Factor</th><th data-i18n="valCorr">Correlation</th><th data-i18n="valTop10">Top 10 kept</th></tr></thead><tbody></tbody></table>
+    <h3 data-i18n="tokenOddsTitle">Token-odds check (proxy — not future launches)</h3>
+    <table class="mini-table" id="val-tokenodds"><thead><tr><th data-i18n="valTrain">Train on</th><th data-i18n="valTest">Test on</th><th data-i18n="valProtocols">Protocols</th><th data-i18n="valWithToken">With token</th><th data-i18n="valAuc">AUC</th><th data-i18n="valBrier">Brier</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="val-tokenodds-note"></p>
+    <p class="note" id="val-note"></p>
+  </section>
+  <aside class="detail" id="detail" hidden aria-labelledby="detail-name">
+    <button id="detail-close" type="button" data-i18n="closeBtn">Close</button>
+    <h2 id="detail-name"></h2>
+    <p id="detail-sub"></p>
+    <h3 data-i18n="dFormula">How this number is calculated</h3>
+    <ul id="detail-formula" class="formula"></ul>
+    <h3 data-i18n="dRange">Rank range</h3>
+    <p id="detail-range"></p>
+    <h3 data-i18n="dPeer">Odds from similar protocols</h3>
+    <p id="detail-peer"></p>
+    <h3 data-i18n="dExpected">Peer-weighted value</h3>
+    <p id="detail-expected"></p>
+    <h3 data-i18n="dVerdict">Value per work hour</h3>
+    <p id="detail-verdict"></p>
+    <h3 data-i18n="dCost">Estimated farm cost (ESTIMATE)</h3>
+    <p id="detail-cost"></p>
+    <p class="note" id="detail-cost-note"></p>
+    <h3 data-i18n="dDeposit">Try a deposit amount</h3>
+    <p id="detail-deposit-note"></p>
+    <label class="deposit-label"><span id="deposit-value"></span>
+      <input id="deposit-slider" type="range" min="50" max="1000" step="50" value="250">
+    </label>
+    <p id="detail-deposit"></p>
+    <h3 data-i18n="dSensitivity">Sensitivity — what moves this number</h3>
+    <table class="mini-table" id="detail-sensitivity"><thead><tr><th data-i18n="sensChange">Change</th><th data-i18n="sensImplied">Implied value</th></tr></thead><tbody></tbody></table>
+    <h3 data-i18n="dRisk">What to watch out for</h3>
+    <ul id="detail-risk"></ul>
+    <h3 data-i18n="dFarm">Work plan (6 steps)</h3>
+    <ol id="detail-farm" class="farm"></ol>
+  </aside>
+</main>
+<footer>
+  <p data-i18n="footer">Data: frozen DefiLlama snapshot from 14 Nov 2026. This page fetches no data from the internet.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
